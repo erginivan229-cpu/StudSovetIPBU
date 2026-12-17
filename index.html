@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Новогодний квест ИПБУ</title>
-<meta name="claude:search" content="Новогодний 3D мини-квест Института промышленной безопасности и управления: енот Дед Мороз задаёт вопросы по технической безопасности, управлению качеством и пищевой безопасности в формате чата, с подсказками и конфетти. За ответы игрок получает ёлочные игрушки, вешает их на объёмную вращающуюся ёлку и создаёт свою открытку для преподавателя, группы, друга или родителей, которую можно скачать.">
+<meta name="claude:search" content="Новогодний 3D мини-квест Института промышленной безопасности и управления: енот Дед Мороз задаёт вопросы по технической безопасности, управлению качеством и пищевой безопасности в формате чата, с подсказками и конфетти. За ответы игрок получает ёлочные игрушки, вешает их на объёмную вращающуюся ёлку и создаёт свою открытку для преподавателя, группы, друга или родителей, которой можно поделиться в формате GIF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Caveat:wght@500;700&family=Lobster&family=Comfortaa:wght@700&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -78,8 +78,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #intro p{max-width:30em;margin:0 auto 16px;font-size:17px;position:relative;z-index:2;text-shadow:0 1px 2px rgba(90,25,0,.4)}
 #intro .btn{background:linear-gradient(180deg,#fff,#ffe6cf);color:var(--or);box-shadow:0 6px 0 #c9531a,0 12px 20px rgba(110,30,0,.35);font-size:19px;padding:15px 34px;position:relative;z-index:2;text-shadow:none;animation:pulse 1.8s ease-in-out infinite 2s}
 @keyframes pulse{50%{transform:scale(1.06)}}
-.prize{position:relative;z-index:2;background:linear-gradient(180deg,#fff,#fff0de);color:#c4480a;font-weight:800;border-radius:14px;padding:8px 14px;margin:0 0 14px;box-shadow:0 4px 0 #c9531a;transform:rotate(-1.5deg)}
-#intro .wh{color:#a63c08;border-color:#c4480a;background:rgba(255,255,255,.55);margin-top:12px;position:relative;z-index:2}
 .small{font-size:13px;margin-top:14px;position:relative;z-index:2;color:#a63c08;font-weight:500}
 </style>
 <section id="intro" class="screen on">
@@ -101,57 +99,27 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
     </svg>
   </div>
   <p>Отвечай на вопросы, собирай игрушки и создай свою новогоднюю открытку на объёмной ёлке.</p>
-  <div class="prize">🔊 Скоро розыгрыш Яндекс Станции в канале студсовета</div>
   <button class="btn" id="start">Играть ✨</button>
-  <button class="ghost wh" id="toRank">Рейтинг игроков</button>
-  <button class="ghost wh" id="skip" hidden>Тест для организатора: сразу в мастерскую ⚡</button>
   <div class="small">10 вопросов · около 5 минут</div>
   
 </section>
 
-<!-- ЭКРАН: регистрация -->
+<!-- Анкета -->
 <style>
-#reg,#rank{padding:22px 16px 30px;gap:14px}
-#reg h2,#rank h2{font-size:clamp(28px,7vw,38px);color:var(--deep);text-align:center}
+#reg{padding:22px 16px 30px;gap:14px}
+#reg h2{font-size:clamp(28px,7vw,38px);color:var(--deep);text-align:center}
 .panel{background:var(--card);border-radius:22px;padding:18px;display:grid;gap:12px;box-shadow:0 5px 0 rgba(242,106,27,.25),0 12px 26px rgba(120,50,0,.1)}
 .err{color:var(--bad);font-size:14px;min-height:1.2em;margin:0}
-.lb{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.lb li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 rgba(242,106,27,.2)}
-.lb li.me{outline:3px solid var(--or)}
-.lb .pl{font-weight:800;font-size:20px;text-align:center}
-.lb .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb .gr{font-size:13px;color:var(--mut)}
-.lb .sc{font-weight:800;color:var(--deep);white-space:nowrap;text-align:right}
-.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;margin-top:6px}
-.podium:empty{display:none}
-.pc{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;animation:in .6s both}
-.pc .md{font-size:34px;line-height:1}.pc .pn{font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pc .pg{font-size:12px;color:var(--mut)}
-.pc .blk{width:100%;border-radius:14px 14px 4px 4px;background:linear-gradient(180deg,#ff9a3c,#f26a1b);color:#fff;font-weight:800;display:grid;place-items:center;box-shadow:0 5px 0 #b8470b}
-.pc.p1 .blk{height:120px;background:linear-gradient(180deg,#ffd45a,#f5a300);box-shadow:0 5px 0 #b87a00}.pc.p2 .blk{height:90px}.pc.p3 .blk{height:66px}
-.adm{display:none}.adm.on{display:grid}
-.adm table{width:100%;border-collapse:collapse;font-size:14px}.adm td,.adm th{padding:6px 4px;border-bottom:1px solid rgba(242,106,27,.2);text-align:left}.adm td.n{text-align:right;white-space:nowrap}
 </style>
 <section id="reg" class="screen pat">
   <h2>Кто играет?</h2>
-  <form class="panel" id="regf">
-    <label class="field">ФИО полностью<input id="fio" maxlength="80" autocomplete="name" placeholder="Фамилия Имя Отчество"></label>
-    <label class="field">Группа<input id="grp" maxlength="30" placeholder="Например, 24о-270302/УК1"></label>
-    <p class="note" style="text-align:left">В общем рейтинге видны только имя и группа. Полное ФИО видит только студсовет. В рейтинг идёт первая попытка.</p>
-    <p class="err" id="regErr"></p>
+  <form class="panel" id="regf" autocomplete="off">
+    <label class="field">Имя<input id="name" maxlength="60" placeholder="Например, Саша" required></label>
+    <label class="field">Группа<input id="grp" maxlength="30" required placeholder="Например, 24о-270302/УК1"></label>
+    <p class="note" id="privacy" style="text-align:left">Имя нужно для приветствия. Викторина не сохраняет и не отправляет имя, группу и результаты.</p>
+    <p class="err" id="regErr" role="alert"></p>
     <button class="btn" type="submit">Начать квест 🎅</button>
   </form>
-</section>
-
-<section id="rank" class="screen pat">
-  <h2>Рейтинг игроков</h2>
-  <p class="lead" id="rankLead">Загружаю рейтинг…</p>
-  <div class="podium" id="pod"></div>
-  <ol class="lb" id="lb"></ol>
-  <div class="panel adm" id="adm">
-    <b>Только для организатора: полные ФИО</b>
-    <div class="scroll"><table><thead><tr><th>#</th><th>ФИО</th><th>Группа</th><th>Очки</th></tr></thead><tbody id="admT"></tbody></table></div>
-    <button class="ghost" id="admCopy">Скопировать таблицу для Excel</button>
-  </div>
-  <div class="row"><button class="btn" id="rankBack">Назад</button></div>
 </section>
 
 <!-- ЭКРАН 2: чат -->
@@ -187,26 +155,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #opts button.no{border-color:var(--bad);opacity:.55;text-decoration:line-through;animation:shake .4s}
 #opts button.yes{border-color:var(--ok);background:var(--ok);color:#fff;box-shadow:0 4px 0 #126b3a}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.shady{background-color:#1d130d!important;transition:background-color .6s}
-.shady .m.bot,.shady .m.shadyb{background:#2c2018;color:#e9d9c8;box-shadow:none}
-.shady .top{background:linear-gradient(180deg,#3a2a20,#2a1d15)}
-.m.shadyb{background:#2c2018;color:#e9d9c8}
-.shady #opts{background:linear-gradient(180deg,transparent,#1d130d 18px)!important}
-.whisper{font-style:italic;letter-spacing:.3px}
-.shadyart{display:flex;justify-content:center;animation:peek 1.2s ease-in-out infinite alternate}
-@keyframes peek{from{transform:translateX(-6px) rotate(-3deg)}to{transform:translateX(6px) rotate(3deg)}}
-.shbtn{background:#2c2018!important;color:#f2d2ad!important;border-color:#5a3a20!important}
-.bam{animation:bamshake .6s}
-@keyframes bamshake{10%,50%,90%{transform:translateX(-10px)}30%,70%{transform:translateX(10px)}}
-.m.gw{max-width:100%;padding:0;background:none;box-shadow:none}
-.giveaway{background:linear-gradient(160deg,#ffcf4a,#f26a1b 60%,#d6332b);color:#fff;border-radius:22px;padding:18px;text-align:center;box-shadow:0 6px 0 #a63c08,0 14px 26px rgba(160,50,0,.35);animation:gwin .7s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes gwin{from{transform:scale(.3) rotate(-12deg);opacity:0}}
-.gbam{font:900 44px/1 Rubik,sans-serif;text-shadow:0 4px 0 #a63c08;transform:rotate(-4deg)}
-.gt{font:800 22px/1.2 Rubik,sans-serif;margin:8px 0}
-.giveaway p{margin:6px 0}.giveaway ol{text-align:left;margin:8px auto;padding-left:22px;max-width:300px;font-weight:500}
-.chbtn{display:inline-block;margin:8px 0 6px;background:#fff;color:#d6332b;font-weight:800;padding:12px 20px;border-radius:14px;text-decoration:none;box-shadow:0 4px 0 #a63c08}
-.chbtn.off{opacity:.85}
-.giveaway small{display:block;font-size:13px;opacity:.95}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 .fly{position:fixed;z-index:9;pointer-events:none;width:40px;height:40px}
 </style>
@@ -322,7 +270,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .tools button.sel span{transform:translateY(-2px) scale(1.15)}
 .dsheet{position:fixed;inset:0;background:rgba(20,8,2,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .dsheet.on{display:flex}
-.dpanel{background:var(--bg);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;animation:up .35s cubic-bezier(.2,1.2,.4,1)}
+.dpanel{max-height:100%;overflow:auto;background:var(--bg);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;animation:up .35s cubic-bezier(.2,1.2,.4,1)}
+.dpanel>*{flex-shrink:0}
 @keyframes up{from{transform:translateY(100%)}}
 .dpanel h2{font-size:30px;color:var(--deep);text-align:center}
 .grab{width:44px;height:5px;border-radius:3px;background:rgba(242,106,27,.4);margin:0 auto 4px}
@@ -471,13 +420,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
       <div class="grab"></div>
       <h2>Открытка готова!</h2>
       <div class="panel" id="res" style="text-align:center;gap:6px"></div>
-      <button class="btn big" id="gif">Скачать GIF ✨</button>
-      <p class="note">Ёлка крутится, енот танцует, наклейки покачиваются</p>
+      <button class="btn big" id="gif">Поделиться GIF</button>
+      <p class="note" id="gifNote" role="status">Ёлка крутится, енот танцует, наклейки покачиваются</p>
       <div class="grid2">
         <button class="ghost" id="dl">Картинка PNG</button>
         <button class="ghost" id="copy">Скопировать текст</button>
-        <button class="ghost" id="toRank2">Рейтинг 🏆</button>
-        <button class="ghost" id="again">Пройти заново</button>
+        <button class="ghost" style="grid-column:1/-1" id="again">Пройти заново</button>
       </div>
       <button class="ghost" id="dBack">← Вернуться к открытке</button>
     </div>
@@ -530,11 +478,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-// ---------- НАСТРОЙКА: адрес Google Apps Script (вставь свой между кавычками) ----------
-const API='';
-// ---------- НАСТРОЙКА: ссылка на канал студсовета и приз ----------
-const CHANNEL='https://max.ru/id7712029651_gos5';
-const PRIZE='Яндекс Станцию с Алисой';
 // ---------- данные ----------
 const Q=[
  {d:'Техносферная безопасность',q:'Какого цвета знаки пожарной безопасности (огнетушитель, пожарный кран)?',o:['Зелёного','Красного','Жёлтого','Синего'],a:1,h:'Вспомни цвет самого огнетушителя 🧯 Знаки ему под стать.'},
@@ -667,9 +610,9 @@ const add=(html,cls='bot')=>{const d=document.createElement('div');d.className='
 async function say(html,cls){$('stat').textContent='печатает…';const t=add('<span class="typing"><i></i><i></i><i></i></span>');await wait(450+Math.min(html.length*10,1000));t.remove();$('stat').textContent='в сети';return add(html,cls)}
 function upd(){$('bag').textContent='🎁 '+got.length;$('gprog').querySelectorAll('i').forEach((b,k)=>{b.className=k<i?(res1[k]?'gold':'on'):(k===i?'now':'')})}
 let res1=[];
-async function startChat(){
+async function startChat(playerName){
  res1=[];show('chat');log.innerHTML='';opts.innerHTML='';i=0;got=[];first=0;pts=0;t0=Date.now();upd();
- await say(`Привет, ${esc(me.name)}! Я <b>Енот Гарик</b>, главный по безопасности новогодней ночи 🦝🎅`);
+ await say(`Привет, ${esc(playerName)}! Я <b>Енот Гарик</b>, главный по безопасности новогодней ночи 🦝🎅`);
  await say('Задам 10 вопросов про направления нашего института. За каждый верный ответ дарю ёлочную игрушку, а в конце ты сам украсишь 3D-ёлку и сделаешь открытку.');
  await say('Ошибёшься — подскажу. Поехали!');ask();
 }
@@ -681,34 +624,19 @@ opts.addEventListener('click',async e=>{
   b.classList.add('yes');opts.querySelectorAll('button').forEach(x=>x.disabled=true);
   const r=b.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2);
   res1[i]=tries===0;sfx('ok');if(tries===0)first++;pts+=[100,60,30,10][Math.min(tries,3)];const o=ORN[i];got.push(i);flyTo(o,b);
+  if(i+1===Q.length)pts+=Math.max(0,300-Math.round((Date.now()-t0)/1000));
   await say(`${tries===0?'Верно с первого раза! 🔥':'Да, теперь верно! 👏'} Держи игрушку: ${icon(o)} <b>${o.n}</b>`);
   i++;upd();delete opts.dataset.busy;if(i<Q.length)ask();else finish();
  }else{tries++;sfx('no');b.classList.add('no');b.disabled=true;await say('💡 '+q.h,'hint');delete opts.dataset.busy}
 });
 async function finish(){
- sfx('win');opts.innerHTML='';got.push(10);const sec=Math.round((Date.now()-t0)/1000);pts+=Math.max(0,300-sec);upd();confetti(innerWidth/2,innerHeight/2,140);
+ sfx('win');opts.innerHTML='';got.push(10);upd();confetti(innerWidth/2,innerHeight/2,140);
+
  await say(`Все вопросы пройдены! С первого раза: <b>${first} из ${Q.length}</b>, всего <b>${pts} очков</b> (с бонусом за скорость). ${first>=8?'Настоящий специалист ИПБУ! 🏆':'Отлично получилось!'}`);
  await say(`И бонус от меня: ${icon(ORN[10])} <b>шар ИПБУ</b>.`);
- await wait(500);
- $('chat').classList.add('shady');$('stat').textContent='оглядывается…';
- await say('<span class="whisper">Пс-с… 👀</span>','shadyb');
- await say(`<div class="shadyart">${shadyCoon()}</div><span class="whisper">Слушай, у меня тут есть кое-что… Не для всех. Только для своих. Только тихо, ок? 🤫</span>`,'shadyb');
- opts.innerHTML='<button data-x="y" class="shbtn">😳 Ну… что там?</button><button data-x="n" class="shbtn">🙅 Не, я пас</button>';
- const ans=await new Promise(r=>opts.addEventListener('click',function h(e){const b=e.target.closest('button[data-x]');if(!b)return;opts.removeEventListener('click',h);r(b.dataset.x)}));
- opts.innerHTML='';add(ans==='y'?'Ну… что там? 😳':'Не, я пас 🙅','me');
- if(ans==='n')await say('<span class="whisper">Да брось, тебе точно понравится… Смотри сюда 👇</span>','shadyb');
- else await say('<span class="whisper">Только никому… Готов? Раз… два…</span>','shadyb');
- await wait(700);
- $('chat').classList.remove('shady');$('chat').classList.add('bam');setTimeout(()=>$('chat').classList.remove('bam'),900);
- sfx('win');confetti(innerWidth/2,innerHeight*.4,220);setTimeout(()=>confetti(innerWidth*.2,innerHeight*.3,90),250);setTimeout(()=>confetti(innerWidth*.8,innerHeight*.3,90),450);
- const ch=CHANNEL&&/^https:\/\//.test(CHANNEL)?`<a class="chbtn" href="${esc(CHANNEL)}" target="_blank" rel="noopener">📢 Подписаться на канал в MAX</a>`:'<span class="chbtn off">📢 Канал студсовета ИПБУ</span>';
- add(`<div class="giveaway"><div class="gbam">БАМС! 💥</div><div class="gt">Это РОЗЫГРЫШ! 🎁</div><p>Скоро в канале студсовета ИПБУ в MAX пройдёт розыгрыш <b>${esc(PRIZE)}</b> 🔊</p><p>Условия участия и все призы будут опубликованы в канале. Подпишись, чтобы ничего не пропустить и следить за результатами!</p>${ch}</div>`,'bot gw');
- $('stat').textContent='в сети';
- await wait(600);
- await say('А теперь законно и красиво: укрась ёлку и сделай открытку 🎄');
+ await say('Теперь укрась ёлку и сделай новогоднюю открытку 🎄');
  opts.innerHTML='<button class="btn" id="toTree" style="text-align:center">В мастерскую 🎨</button>';$('toTree').onclick=openTree;
 }
-function shadyCoon(){const o={fur:FUR[cf].c,coat:'#2b2b33',style:2,scarf:'',gl:1,hat:6,chain:1};return `<svg viewBox="58 20 184 240" width="120" height="156" aria-hidden="true">${coonSVG('sh',o).replace(/(id|url\(#|href="#)sh/g,'$1sh')}<g transform="translate(196 212) rotate(-200)">${armSVG('#2b2b33',o.fur[2],2).replace(/agr/g,'sagr').replace(/apw/g,'sapw')}</g></svg>`}
 
 // ---------- мастерская ----------
 const TPL=[
@@ -751,10 +679,16 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)s
 function fitCard(){const v=$('view'),c=$('cw');if(!v.clientHeight)return;const h=c.offsetHeight,w=c.offsetWidth,sc=Math.min(1,(v.clientHeight-34)/h,(v.clientWidth-34)/w);c.style.transform=`scale(${sc})`;c.style.marginTop=Math.max(14,(v.clientHeight-h*sc)/2)+'px'}
 new ResizeObserver(()=>fitCard()).observe($('view'));new ResizeObserver(()=>fitCard()).observe($('cw'));
 let tt=null;new MutationObserver(()=>{const m=$('msg');if(!m.textContent)return;m.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>m.classList.remove('show'),2800)}).observe($('msg'),{childList:true,characterData:true,subtree:true});
-const dOpen=()=>{sid=null;drawStk();$('dsheet').classList.add('on')},dClose=()=>$('dsheet').classList.remove('on');
+function dOpen(){
+ sid=null;drawStk();$('dsheet').classList.add('on');prepareGif();
+}
+function dClose(){
+ if(busy)return;
+ gifJob?.abort();gifJob=null;
+ $('dsheet').classList.remove('on');gifFile=null;
+}
 $('doneBtn').addEventListener('click',dOpen);$('dBack').addEventListener('click',dClose);
 $('dsheet').addEventListener('click',e=>{if(e.target===$('dsheet'))dClose()});
-$('toRank2').addEventListener('click',dClose);$('again').addEventListener('click',dClose);
 // --- наклейки
 $('stkpal').innerHTML=STK.map(t=>`<button data-t="${t}" aria-label="Наклейка">${t==='emb'?'<span class="embi" style="width:34px;height:34px"></span>':t==='2027'?'<b class="y27">2027</b>':t}</button>`).join('');
 $('stkpal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
@@ -1013,7 +947,8 @@ addEventListener('pointermove',e=>{if(!drag)return;if(!drag.el&&Math.hypot(e.cli
 addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(!d.el)return;d.el.remove();sel=d.o;if(!placeAt(e.clientX,e.clientY-18))$('msg').textContent='Отпусти игрушку прямо над веткой ёлки 🙂'});
 
 function openTree(){
- show('tree');placed=[];saveScore();
+ show('tree');placed=[];
+ $('res').innerHTML=`<b style="font-size:22px;color:var(--deep)">${pts} очков</b><span class="note">С первого раза — ${first} из ${Q.length}</span>`;
  if(HAS3D&&!W2){try{$('g2').hidden=false;T.style.display='none';W2=makeWorld($('g2'),{keep:true,spin:.004,cy:2.6,cz:10.5,ly:2.1,fov:36})}catch(e){W2=null;$('g2').hidden=true;T.style.display=''}}
  if(W2){W2.orns.clear();W2.spin=.004;W2.tree.rotation.y=0}else $('hb').textContent='Тапни по ёлке, чтобы повесить игрушку';
  $('hb').style.opacity=1;nextSel();setTpl(tpl);setBg(bg);setFont(fnt);setCoon(coonOn);stickers=[];sid=null;strokes=[];frm=0;setPaint(false);selectTool('orn',true);markC();if(W2&&W2.gm)W2.gm.color.setHex(TREES[trk].c);mark();drawPal();if(!W2)drawSvg();drawStk();livePaint();liveFrame();
@@ -1105,18 +1040,18 @@ function lzw(ix,out){
  emit(pre);emit(eoi);if(bits>0)buf.push(cur&255);
  out.push(8);for(let i=0;i<buf.length;i+=255){const n=Math.min(255,buf.length-i);out.push(n);for(let j=0;j<n;j++)out.push(buf[i+j])}out.push(0);
 }
-async function makeGif(onp){
- await prep();const N=48,L=lay(1080),S=.4,w=432,h=Math.round(L.H*S);
+async function makeGif(onp,signal){
+ await prep();signal.throwIfAborted();const N=48,L=lay(1080),S=.4,w=432,h=Math.round(L.H*S);
  const st=document.createElement('canvas');st.width=w;st.height=h;const sx=st.getContext('2d');sx.scale(S,S);drawStatic(sx,L);
  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const ctx=cv.getContext('2d',{willReadFrequently:true});
  const frames=[];TREE2D=null;
- try{for(let f=0;f<N;f++){await frame(ctx,st,f,N,S,L);frames.push(ctx.getImageData(0,0,w,h).data);if(f%6===0){onp(Math.round(f/N*40));await wait(0)}}}finally{if(W2)W2.cap=false}
- const{pal,map}=buildPalette(frames);onp(45);await wait(0);
+ try{for(let f=0;f<N;f++){signal.throwIfAborted();await frame(ctx,st,f,N,S,L);frames.push(ctx.getImageData(0,0,w,h).data);if(f%6===0){onp(Math.round(f/N*40));await wait(0)}}}finally{if(W2)W2.cap=false}
+ signal.throwIfAborted();const{pal,map}=buildPalette(frames);onp(45);await wait(0);
  const out=[];const str=t=>{for(const c of t)out.push(c.charCodeAt(0))},u16=v=>out.push(v&255,v>>8);
  str('GIF89a');u16(w);u16(h);out.push(0xF7,0,0);for(const c of pal)out.push(c[0],c[1],c[2]);
  out.push(0x21,0xFF,11);str('NETSCAPE2.0');out.push(3,1,0,0,0);
  const ix=new Uint8Array(w*h);
- for(let f=0;f<N;f++){const d=frames[f];for(let p=0,q=0;q<ix.length;p+=4,q++)ix[q]=map[((d[p]>>3)<<10)|((d[p+1]>>3)<<5)|(d[p+2]>>3)];
+ for(let f=0;f<N;f++){signal.throwIfAborted();const d=frames[f];for(let p=0,q=0;q<ix.length;p+=4,q++)ix[q]=map[((d[p]>>3)<<10)|((d[p+1]>>3)<<5)|(d[p+2]>>3)];
   out.push(0x21,0xF9,4,0);u16(7);out.push(0,0);out.push(0x2C);u16(0);u16(0);u16(w);u16(h);out.push(0);lzw(ix,out);
   if(f%4===0){onp(45+Math.round(f/N*55));await wait(0)}}
  out.push(0x3B);return new Blob([new Uint8Array(out)],{type:'image/gif'});
@@ -1131,81 +1066,74 @@ async function deliver(blob,name,btn){
 let busy=false;
 $('dl').addEventListener('click',async()=>{if(busy)return;busy=true;$('msg').textContent='Рисую открытку…';
  try{const b=await render();await deliver(b,'otkrytka-ipbu-'+TPL[tpl].k.toLowerCase()+'.png',$('dl'))}catch(_){$('msg').textContent='Не получилось нарисовать открытку. Сделай скриншот 📸'}busy=false});
-$('gif').addEventListener('click',async()=>{if(busy)return;busy=true;const g=$('gif'),old=g.textContent;
- try{const b=await makeGif(p=>{g.textContent='Создаю GIF… '+p+'%';$('msg').textContent='Енот репетирует танец… '+p+'%'});g.textContent=old;await deliver(b,'otkrytka-ipbu-'+TPL[tpl].k.toLowerCase()+'.gif',g)}
- catch(e){g.textContent=old;$('msg').textContent='Не получилось сделать GIF. Попробуй «Скачать картинку».'}busy=false});
-$('ovX').addEventListener('click',()=>$('ov').classList.remove('on'));
+let gifFile=null,gifJob=null;
+const gifButton=$('gif'),gifNote=$('gifNote');
+async function prepareGif(){
+ const job=gifJob=new AbortController();
+ gifButton.disabled=true;
+ $('dl').disabled=true;
+ gifButton.textContent='Создаю GIF…';
+ gifNote.textContent='Ёлка крутится, енот танцует, наклейки покачиваются';
+ try{
+  const blob=await makeGif(p=>{gifButton.textContent='Создаю GIF… '+p+'%'},job.signal);
+  if(job.signal.aborted)return;
+  gifFile=new File([blob],'otkrytka-ipbu.gif',{type:'image/gif'});
+  gifButton.textContent='Поделиться GIF';
+  gifNote.textContent='Выбери приложение и получателя';
+ }catch(e){
+  if(job.signal.aborted)return;
+  gifButton.textContent='Повторить создание GIF';
+  gifNote.textContent='Не удалось создать GIF. Попробуй ещё раз или сохрани PNG.';
+ }finally{
+  if(job===gifJob){gifButton.disabled=false;$('dl').disabled=false}
+ }
+}
+function downloadGif(){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(gifFile);a.download=gifFile.name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+ gifNote.textContent='Браузер не открыл меню отправки. Прикрепи скачанный GIF к сообщению.';
+}
+gifButton.addEventListener('click',async()=>{
+ if(busy)return;
+ if(!gifFile)return prepareGif();
+ const data={files:[gifFile]};
+ busy=true;
+ try{
+  if(!navigator.share||(navigator.canShare&&!navigator.canShare(data)))return downloadGif();
+  await navigator.share(data);
+  gifNote.textContent='Можно поделиться ещё раз';
+ }catch(e){
+  if(e.name!=='AbortError')downloadGif();
+ }finally{busy=false}
+});
+
+$('ovX').addEventListener('click',()=>{$('ov').classList.remove('on');URL.revokeObjectURL($('ovImg').src);$('ovImg').removeAttribute('src')});
 $('copy').addEventListener('click',async()=>{const f=$('from').value.trim();const txt=`🎄 С Новым годом!\n${$('to').value.trim()}\n${$('wish').value.trim()}${f?'\n— '+f:''}\n\nСтуденческий совет ИПБУ, Росбиотех`;
  try{await navigator.clipboard.writeText(txt);$('msg').textContent='Текст скопирован ✅'}catch(_){$('msg').textContent='Не удалось скопировать, выдели текст вручную.'}});
 
-// ---------- рейтинг ----------
-let testMode=false,db=null,usr=null,uid=null,me={fio:'',grp:'',name:''},t0=0,pts=0,saved=false,rows=[];
-async function loadTop(){if(!API)return;try{const r=await fetch(API+'?action=top');const j=await r.json();rows=(j.top||[]).map((x,k)=>({id:'r'+k,...x}));drawRank()}catch(_){$('rankLead').textContent='Не удалось загрузить рейтинг. Проверь интернет и обнови страницу.'}}
-if(API){loadTop();if(location.hash==='#test')$('skip').hidden=false}
-else (async()=>{try{usr=await window.claude?.use?.('user');db=await window.claude?.use?.('db');if(usr){uid=await usr.id();if(await usr.isOwner())$('skip').hidden=false}
- if(db){db.collection('scores').onSnapshot(s=>{rows=s.docs.map(d=>({id:d.id,...d.data()}));drawRank()},()=>{});
-  if(usr&&await usr.isOwner()){$('adm').classList.add('on');db.collection('fio').onSnapshot(s=>{admRows=s.docs.map(d=>({id:d.id,...d.data()}));drawAdm()},()=>{})}}
- }catch(_){} if(!db)drawRank()})();
-let admRows=[];
-const sorted=()=>rows.filter(r=>typeof r.score==='number').sort((a,b)=>b.score-a.score||(a.sec||0)-(b.sec||0));
-function drawRank(){
- const L=sorted();
- $('rankLead').textContent=(!db&&!API)?'Рейтинг работает, когда страница открыта через вход в аккаунт. Без него можно играть, но результат не сохранится.':L.length?'Топ знатоков ИПБУ. При равных очках выше тот, кто прошёл быстрее.':'Пока никто не прошёл квест. Будь первым!';
- const pod=$('pod');pod.innerHTML='';
- [1,0,2].forEach(k=>{const r=L[k];if(!r)return;const d=document.createElement('div');d.className='pc p'+(k+1);d.style.animationDelay=(k*.15)+'s';
-  const md=document.createElement('div');md.className='md';md.textContent=['🥇','🥈','🥉'][k];const pn=document.createElement('div');pn.className='pn';pn.textContent=r.name||'Игрок';
-  const pg=document.createElement('div');pg.className='pg';pg.textContent=r.group||'';const bl=document.createElement('div');bl.className='blk';bl.textContent=r.score;d.append(md,pn,pg,bl);pod.appendChild(d)});
- const lb=$('lb');lb.innerHTML='';
- L.slice(0,50).forEach((r,k)=>{if(k<3)return;const li=document.createElement('li');if(r.id===uid||(API&&r.name===me.name&&r.group===me.grp))li.className='me';
-  const pl=document.createElement('span');pl.className='pl';pl.textContent=k<3?['🥇','🥈','🥉'][k]:String(k+1);
-  const d=document.createElement('div');const n=document.createElement('div');n.className='nm';n.textContent=r.name||'Игрок';const g=document.createElement('div');g.className='gr';g.textContent=r.group||'';d.append(n,g);
-  const sc=document.createElement('span');sc.className='sc';sc.textContent=r.score+' очк.';li.append(pl,d,sc);lb.appendChild(li)});
- drawAdm();
-}
-function drawAdm(){if(!$('adm').classList.contains('on'))return;const sc=Object.fromEntries(rows.map(r=>[r.id,r]));
- const A=admRows.map(a=>({...a,score:sc[a.id]?.score??0,sec:sc[a.id]?.sec??0})).sort((a,b)=>b.score-a.score||a.sec-b.sec);
- const tb=$('admT');tb.innerHTML='';A.forEach((a,k)=>{const tr=document.createElement('tr');[k+1,a.fio,a.group,a.score].forEach((v,j)=>{const td=document.createElement('td');td.textContent=String(v??'');if(j===3)td.className='n';tr.appendChild(td)});tb.appendChild(tr)});
- $('admCopy').onclick=async()=>{const txt=['Место\tФИО\tГруппа\tОчки'].concat(A.map((a,k)=>[k+1,a.fio,a.group,a.score].join('\t'))).join('\n');try{await navigator.clipboard.writeText(txt);$('admCopy').textContent='Скопировано ✅'}catch(_){$('admCopy').textContent='Не удалось скопировать'}};
-}
-async function saveScore(){
- const sec=Math.round((Date.now()-t0)/1000);const box=$('res');
- const place=()=>{const k=sorted().findIndex(r=>r.id===uid);return k>=0?k+1:null};
- box.innerHTML='';const h=document.createElement('div');h.style.cssText='font-weight:800;font-size:22px;color:var(--deep)';h.textContent=`${pts} очков`;
- const p=document.createElement('div');p.className='note';box.append(h,p);
-if(testMode){p.textContent='Тестовый режим: результат не записывается в рейтинг.';return}
- if(API){try{
-   let done=false;try{done=localStorage.getItem('ipbu_done')===me.fio+'|'+me.grp}catch(_){}
-   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fio:me.fio,group:me.grp,name:me.name,score:pts,first,sec})});const j=await r.json();
-   try{localStorage.setItem('ipbu_done',me.fio+'|'+me.grp)}catch(_){}
-   await loadTop();
-   p.textContent=j.dup?`В рейтинге уже есть твоя первая попытка: ${j.score} очков${j.place?`, ${j.place} место`:''}. Повторные попытки не засчитываются.`:`Ты на ${j.place||'?'} месте в рейтинге! Время: ${Math.floor(sec/60)} мин ${sec%60} с.`;
-  }catch(_){p.textContent='Не удалось записать результат. Сделай скриншот этого экрана и отправь в студсовет.'}return}
- if(!db||!uid){p.textContent='Результат не сохранился в рейтинг: страница открыта без входа в аккаунт. Сделай скриншот этого экрана и отправь в студсовет.';return}
- try{const ex=await db.doc('scores/'+uid).get();
-  if(ex.exists){saved=true;p.textContent='В рейтинге уже есть твоя первая попытка: '+ex.data().score+' очков. Повторные попытки не засчитываются.';return}
-  await db.doc('fio/'+uid).set({fio:me.fio,group:me.grp});
-  await db.doc('scores/'+uid).set({name:me.name,group:me.grp,score:pts,first,sec,at:Date.now()});saved=true;
-  await wait(600);const pl=place();p.textContent=(pl?`Ты на ${pl} месте в рейтинге! `:'Результат записан в рейтинг! ')+`Время: ${Math.floor(sec/60)} мин ${sec%60} с.`;
- }catch(_){p.textContent='Не удалось записать результат. Сделай скриншот этого экрана и отправь в студсовет.'}
-}
-function openRank(from){rankFrom=from;show('rank');drawRank()}
-let rankFrom='intro';
-$('toRank').addEventListener('click',()=>openRank('intro'));
-$('skip').addEventListener('click',()=>{testMode=true;got=ORN.map((_,k)=>k);first=Q.length;pts=0;openTree()});
-$('regf').addEventListener('submit',()=>{testMode=false});
-$('toRank2').addEventListener('click',()=>openRank('tree'));
-$('rankBack').addEventListener('click',()=>show(rankFrom));
-$('regf').addEventListener('submit',e=>{e.preventDefault();
- const f=$('fio').value.trim().replace(/\s+/g,' '),g=$('grp').value.trim(),w=f.split(' ');
- if(w.length<2){$('regErr').textContent='Напиши фамилию и имя полностью.';return}
- if(!g){$('regErr').textContent='Укажи свою группу.';return}
- me={fio:f,grp:g,name:w[1]};try{localStorage.setItem('ipbu_me',JSON.stringify({fio:f,grp:g}))}catch(_){}
- startChat();
+// Данные анкеты используются только на этой странице.
+let t0=0,pts=0;
+$('regf').addEventListener('submit',e=>{
+ e.preventDefault();
+ const playerName=$('name').value.trim().replace(/\s+/g,' ');
+ if(!playerName||!$('grp').value.trim()){
+  $('regErr').textContent='Укажи имя и группу.';
+  return;
+ }
+ $('regErr').textContent='';
+ e.currentTarget.reset();
+ startChat(playerName);
 });
-try{const m=JSON.parse(localStorage.getItem('ipbu_me')||'null');if(m){$('fio').value=m.fio||'';$('grp').value=m.grp||''}}catch(_){}
-
-$('again').addEventListener('click',()=>show('reg'));
+$('again').addEventListener('click',()=>{
+ if(busy)return;
+ dClose();
+ log.innerHTML='';
+ show('reg');
+});
 $('start').addEventListener('click',()=>{sfx('pop');show('reg')});
+
 }
 </script>
 </body>
